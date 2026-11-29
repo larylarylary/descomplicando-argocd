@@ -3,3 +3,16 @@ kind: Application
 metadata:
   name: giropops-senhas
   namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/larylarylary/descomplicando-argocd.git
+    targetRevision: HEAD
+    path: giropops-senhas/helm
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: giropops-senhas
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
