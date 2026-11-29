@@ -1,0 +1,3 @@
+app: giropops-senhas
+valuesKey: giropopsSenhas
+replicas: 2

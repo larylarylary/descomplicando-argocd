@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: apps-git-directories
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/larylarylary/descomplicando-argocd.git
+        revision: HEAD
+        directories:
+          - path: applicationset/apps/*
+  template:
+    metadata:
+      name: '{{.path.basename}}-git'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/larylarylary/descomplicando-argocd.git
+        targetRevision: HEAD
+        path: '{{.path.path}}/helm'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{.path.basename}}-git'
+      syncPolicy:
+        automated: {}
+        syncOptions:
+          - CreateNamespace=true

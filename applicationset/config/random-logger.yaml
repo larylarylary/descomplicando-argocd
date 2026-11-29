@@ -1,0 +1,3 @@
+app: random-logger
+valuesKey: randomLogger
+replicas: 1

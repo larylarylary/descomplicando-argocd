@@ -1,0 +1,49 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: podinfo
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - env: dev
+            chartVersion: 6.17.0
+            replicas: "1"
+            color: "#2f7d4f"
+            message: "Ambiente DEV - pode quebrar"
+          - env: prod
+            chartVersion: 6.16.0
+            replicas: "2"
+            color: "#b3261e"
+            message: "Ambiente PROD - cuidado"
+  template:
+    metadata:
+      name: 'podinfo-{{.env}}'
+      labels:
+        env: '{{.env}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://stefanprodan.github.io/podinfo
+        chart: podinfo
+        targetRevision: '{{.chartVersion}}'
+        helm:
+          parameters:
+            - name: replicaCount
+              value: '{{.replicas}}'
+            - name: ui.color
+              value: '{{.color}}'
+            - name: ui.message
+              value: '{{.message}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'podinfo-{{.env}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
