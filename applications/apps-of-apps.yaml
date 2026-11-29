@@ -13,11 +13,11 @@ spec:
     helm:
       parameters:
       - name: "argocd.giropopsSenhas.enabled"
-        value: "true"
+        value: "false"
       - name: "argocd.giropopsSenhas.replicas"
         value: "2"
       - name: "argocd.randomLogger.enabled"
-        value: "true"
+        value: "false"
     repoURL: https://github.com/larylarylary/descomplicando-argocd.git
     targetRevision: HEAD
   syncPolicy:
