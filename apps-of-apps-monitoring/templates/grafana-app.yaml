@@ -1,0 +1,32 @@
+{{ if .Values.argocd.grafana.enabled}}
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: grafana-app
+  namespace: argocd
+spec:
+  project: default
+  sources:
+  - repoURL: 'https://grafana.github.io/helm-charts'
+    chart: grafana
+    targetRevision: 10.5.0
+    helm:
+      valueFiles:
+      - $values/grafana/values.yaml
+      parameters:
+      - name: "ingress.hosts[0]"
+        value: "{{ .Values.argocd.grafana.ingress }}"
+  - repoURL: https://github.com/larylarylary/descomplicando-argocd.git
+    targetRevision: HEAD
+    ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: observability
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+    - CreateNamespace=true
+    - PruneLast=true
+    {{ end }}

@@ -1,0 +1,7 @@
+argocd:
+  prometheus:
+    enabled: false
+    ingress: "https://prometheus-company.com"
+  grafana:
+    enabled: false
+    ingress: "https://grafana-company.com"
