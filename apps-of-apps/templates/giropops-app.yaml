@@ -15,8 +15,8 @@ spec:
       - name: "giropopsSenhas.replicas"
         value: "{{ .Values.argocd.giropopsSenhas.replicas }}"
     path: giropops-senhas/helm
-    repoURL: https://github.com/bernardolsp/descomplicando-gitops-no-kubernetes-argocd.git
-    targetRevision: feat/day2
+    repoURL: https://github.com/larylarylary/descomplicando-argocd.git
+    targetRevision: HEAD
   syncPolicy:
     automated:
       selfHeal: true
