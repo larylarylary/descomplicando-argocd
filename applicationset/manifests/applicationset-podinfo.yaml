@@ -12,12 +12,16 @@ spec:
       - env: dev
         chartVersion: 6.17.0
         replicas: "1"
-        color: "#2f7d4f"
-        message: "Ambiente DEV - pode quebrar"
+        color: "#9BB1FF" # Baby blue ICE color
+      - env: stg
+        chartVersion: 6.17.0
+        replicas: "1"
+        color: "#B0C419" # Yellow Green color
+        message: "Ambiente STAGING - utilize totalmente"
       - env: prod
         chartVersion: 6.17.0
         replicas: "2"
-        color: "#b3261e"
+        color: "#FF3800" # Blazing flame color
         message: "Ambiente PROD - cuidado"
   template:
     metadata:
