@@ -14,6 +14,8 @@ spec:
       parameters:
       - name: "argocd.giropopsSenhas.enabled"
         value: "true"
+      - name: "argocd.giropopsSenhas.replicas"
+        value: "2"
       - name: "argocd.randomLogger.enabled"
         value: "true"
     repoURL: https://github.com/larylarylary/descomplicando-argocd.git
@@ -23,5 +25,5 @@ spec:
       selfHeal: true
       prune: true
     syncOptions:
-    - CreateNamespace=true 
+    - CreateNamespace=true
     - PruneLast=true
