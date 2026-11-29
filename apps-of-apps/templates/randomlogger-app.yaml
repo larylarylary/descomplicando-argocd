@@ -12,7 +12,7 @@ spec:
   source:
     path: random-logger/helm
     repoURL: https://github.com/bernardolsp/descomplicando-gitops-no-kubernetes-argocd.git
-    targetRevision: feat/day2
+    targetRevision: HEAD
   syncPolicy:
     automated:
       selfHeal: true
